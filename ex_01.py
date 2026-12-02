@@ -17,14 +17,23 @@ class Janela(tk.Tk):
         self.texto_altura = tk.Label(text="Digite a sua altura abaixo: ")
         self.texto_altura.pack(padx= 15)
 
-        self.altra = tk.Entry(self)
-        self.altra.pack(padx= 20)
-        
+        self.altura = tk.Entry(self)
+        self.altura.pack(padx= 20)
+
+        self.botao_calculo = tk.Button(self, text="Calcular o IMC", command=self.calculo_IMC)
+        self.botao_calculo.pack(padx= 25)
+
+        self.mostrar_imc = tk.Label(self, text="")
+        self.mostrar_imc.pack(padx= 5)
+
 
     def calculo_IMC(self):
-        return self.peso / self.altura ** 2
+        peso = float (self.peso.get())
+        altura = float(self.altura.get())
+        imc = peso / altura ** 2
 
-
+        self.mostrar_imc.config(text= f"Imc: {imc}")
+    
 if __name__ == "__main__":
     janela = Janela()
     janela.mainloop()
