@@ -8,6 +8,7 @@ class Janela(tk.Tk):
         super().__init__()
         self.title("Calculadora de IMC")
         self.geometry("320x220")
+        self.minsize(320, 220)
 
         self.texto_peso = tk.Label(text = "Digite o Peso: (Kg) abaixo:")
         self.texto_peso.pack(padx = 5)
@@ -21,11 +22,13 @@ class Janela(tk.Tk):
         self.altura.pack(padx = 20)
 
         self.botao_calculo = tk.Button(self, text = "Calcular o IMC", command = self.calculo_IMC)
-        self.botao_calculo.pack(padx = 25)
+        self.botao_calculo.pack(padx = 27)
 
         self.mostrar_imc = tk.Label(self, text = " ")
         self.mostrar_imc.pack(padx = 5)
 
+        self.botao_limpar = tk.Button(self, text = "Limpar", command= self.limpar)
+        self.botao_limpar.pack(padx= 30 )
 
     def calculo_IMC(self):
         try:
@@ -49,13 +52,19 @@ class Janela(tk.Tk):
         elif imc < 25:
             resultado = "Peso normal"
 
-        elif imc < 29.9:
+        elif imc < 30:
             resultado = "Sobre-peso"
 
         else:
             resultado = "Obesidade"
 
-        self.mostrar_imc.config(text = f"IMC: {imc:.1f}, Classificação: {resultado}")
+        self.mostrar_imc.config(text = f"IMC: {imc:.1f}, {resultado}")
+
+    def limpar(self):
+        self.peso.delete(0, tk.END)
+        self.altura.delete(0, tk.END)
+
+        self.mostrar_imc.config(text= "")
 
 if __name__ == "__main__":
     janela = Janela()
